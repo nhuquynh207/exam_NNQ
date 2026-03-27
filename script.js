@@ -1,10 +1,10 @@
 let products = [
-            { id: 1, name: "Laptop Dell XPS 13", price: 28500000, stock: 12 },
-            { id: 2, name: "Chuột Logitech MX Master", price: 1850000, stock: 34 },
-            { id: 3, name: "Bàn phím Keychron K2", price: 2200000, stock: 7 },
-            { id: 4, name: "Áo thun Basic Uniqlo", price: 390000, stock: 0 },
-            { id: 5, name: "Cà phê rang xay 500g", price: 185000, stock: 58 },
-        ];
+    { id: 1, name: "Laptop Dell XPS 13", price: 28500000, stock: 12 },
+    { id: 2, name: "Chuột Logitech MX Master", price: 1850000, stock: 34 },
+    { id: 3, name: "Bàn phím Keychron K2", price: 2200000, stock: 7 },
+    { id: 4, name: "Áo thun Basic Uniqlo", price: 390000, stock: 0 },
+    { id: 5, name: "Cà phê rang xay 500g", price: 185000, stock: 58 },
+];
 
 let inputNameElement=document.getElementById("iName");
 let inputPriceElement=document.getElementById("iPrice");
@@ -40,7 +40,7 @@ buttonSubmit.addEventListener("click", (e) => {
         return;
     }
 
-    let checkName = products.some(p => p.name.toLowerCase() === nameProduct.toLowerCase() && p.id !== idIndex);
+    let checkName = products.some(p => p.name.toLowerCase() === nameProduct.toLowerCase());
     if (checkName) {
         alert("Tên sản phẩm đã tồn tại");
         return;
@@ -136,9 +136,21 @@ const updateBtn = (id) => {
     }
 };
 
+let searchProductElement=document.getElementById("searchInput");
+let searchProduct = () =>{
+    let findName = searchProductElement.value;
+    if (findName !== "") {
+        products=products.filter((p)=>{
+            return p.name.toLowerCase().trim().includes(findName.toLowerCase().trim());
+        });
+    }else{
+        getData();
+    }
+    
+    renderDataProduct();
+};
 
-
-
+searchProductElement.addEventListener("keyup",searchProduct);
 
 
 
